@@ -1430,3 +1430,16 @@ body { background: #fff; } /* чтобы и ниже последнего бло
 
 /* Нижний отступ у последнего видимого блока, чтобы страница не обрывалась */
 main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
+
+/* Ховеры кнопок: белая → красная заливка (презентация),
+   красная → белая заливка (консультация, «Смотреть подробнее» в очередях) */
+.btn { transition: color 0.3s ease; }
+.btn__icon { transition: background-color 0.3s ease, color 0.3s ease; }
+.deck__actions .btn--light { --btn-fill: var(--accent); }
+.deck__actions .btn:not(.btn--light), .qcard__buy .btn { --btn-fill: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .deck__actions .btn--light:hover .btn__icon { background: #fff; color: var(--accent); }
+  .deck__actions .btn:not(.btn--light):hover, .qcard__buy .btn:hover { color: #16141a; }
+  .deck__actions .btn:not(.btn--light):hover .btn__icon,
+  .qcard__buy .btn:hover .btn__icon { background: var(--accent); color: #fff; }
+}
