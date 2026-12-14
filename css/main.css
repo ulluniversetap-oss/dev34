@@ -1470,3 +1470,12 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
 /* Плашки первого экрана без цветных иконок */
 .badge .badge-chip { display: none; }
 .badge { padding-left: 1.1rem; }
+
+/* Карточки второго блока: при наведении фото чуть приближается, кнопка загорается красным */
+.about-card--photo::before, .about-card__art { transition: transform 0.6s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .about-card--photo:hover::before { transform: scale(1.05); }
+  .about-card--plain:hover .about-card__art { transform: scale(1.05); transform-origin: right bottom; }
+  .about-card:hover .about-card__go { background: var(--accent); color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { .about-card--photo::before, .about-card__art { transition: none; } }
