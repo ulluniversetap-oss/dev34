@@ -611,7 +611,7 @@ img { display: block; max-width: 100%; }
   /* зазор от плашек до крыши дальнего дома в просвете двора (крыша ≈ 39% высоты фото) */
   --roof-gap: max(0px, calc(var(--H) * 0.39 - var(--word-h) - var(--pills-gap) - var(--pills-h)));
   /* старт дома: крыши по бокам на уровне надписи, зазор до дальней крыши — вдвое меньше */
-  --start: calc(var(--word-top) - (var(--P) - var(--H)) - var(--roof-gap) / 2);
+  --start: calc(var(--word-top) - (var(--P) - var(--H)) - var(--roof-gap) * 0.65); /* было /2 — зазор чуть меньше */
   position: relative;
   height: calc(var(--P) + var(--start) * 1.5);
   margin-top: clamp(1.5rem, 3vw, 3rem);
