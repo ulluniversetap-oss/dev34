@@ -1459,5 +1459,6 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
   left: 50%; top: calc(var(--P) - clamp(1.5rem, 3vw, 2.6rem) - 3rem);
   transform: translate(-50%, calc((1 - var(--p, 1)) * var(--start)));
   will-change: transform;
+  padding-left: 2rem; gap: 1.6rem; /* чуть шире обычной кнопки */
 }
 @media (prefers-reduced-motion: reduce) { .about__photos { transform: translateX(-50%); } }
