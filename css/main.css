@@ -199,7 +199,7 @@ img { display: block; max-width: 100%; }
     #2a2d33;
   color: #fff;
 }
-.offer--interior { --offer-img: url(../assets/img/offer-interior.webp); --offer-pos: 60% 70%; }
+.offer--interior { --offer-img: url(../assets/img/offer-bedroom.webp); --offer-pos: 50% 60%; }
 .offer--photo .offer__text { color: rgba(255, 255, 255, 0.85); }
 .offer--photo .offer__btn { background: rgba(255, 255, 255, 0.18); color: #fff; }
 @media (hover: hover) and (pointer: fine) {
