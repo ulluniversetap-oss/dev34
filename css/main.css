@@ -161,7 +161,7 @@ img { display: block; max-width: 100%; }
 .badge--text { padding-left: 1.1rem; }
 .badge-chip {
   display: grid; place-items: center; flex-shrink: 0;
-  width: 1.6rem; height: 1.6rem; border-radius: 0.45rem;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
   color: #fff;
 }
 .badge-chip svg { width: 0.95rem; height: 0.95rem; }
@@ -1468,3 +1468,6 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
 @media (prefers-reduced-motion: reduce) { .about__photos { transform: translateX(-50%); } }
 
 .about__photos[hidden] { display: none; }
+
+/* круглая иконка — по центру скругления плашки */
+.badge:has(> .badge-chip) { padding-left: 0.35rem; }
