@@ -1462,3 +1462,5 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
   padding-left: 2rem; gap: 1.6rem; /* чуть шире обычной кнопки */
 }
 @media (prefers-reduced-motion: reduce) { .about__photos { transform: translateX(-50%); } }
+
+.about__photos[hidden] { display: none; }
