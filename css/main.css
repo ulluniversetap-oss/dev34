@@ -733,6 +733,7 @@ img { display: block; max-width: 100%; }
 
 /* Вариант для шапки: полупрозрачное «стекло» поверх фото, ховер — та же тёмная заливка */
 .btn.contact-btn {
+  --btn-fill: var(--accent); /* ховер — красная заливка */
   background: rgba(22, 20, 26, 0.32);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
