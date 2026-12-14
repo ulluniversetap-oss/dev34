@@ -1443,3 +1443,21 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
   .deck__actions .btn:not(.btn--light):hover .btn__icon,
   .qcard__buy .btn:hover .btn__icon { background: var(--accent); color: #fff; }
 }
+
+/* Полупрозрачная кнопка поверх фото (как «Выбрать квартиру» в шапке) */
+.btn.btn--glass {
+  --btn-fill: var(--accent);
+  background: rgba(22, 20, 26, 0.32);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.btn.btn--glass .btn__icon { color: #16141a; }
+/* «Смотреть фото ЖК» — внизу второго блока, по центру поверх двора;
+   едет вместе с домом (тот же сдвиг, что у .about__house) */
+.about__photos {
+  position: absolute; z-index: 2;
+  left: 50%; top: calc(var(--P) - clamp(1.5rem, 3vw, 2.6rem) - 3rem);
+  transform: translate(-50%, calc((1 - var(--p, 1)) * var(--start)));
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) { .about__photos { transform: translateX(-50%); } }
