@@ -14,8 +14,8 @@
 
 <section class="hero">
   <!-- Видео с главного экрана страницы 1 и 3 очереди (Kinescope): 720p на телефоне, 1080p на ПК -->
-  <video class="hero__bg" poster="assets/img/hero-video2-poster.webp" autoplay muted loop playsinline disablepictureinpicture disableRemotePlayback controlsList="nodownload noplaybackrate nofullscreen" aria-hidden="true" tabindex="-1">
-    <source src="assets/video/hero-2.mp4" type="video/mp4">
+  <video class="hero__bg" poster="assets/img/hero-video-poster.webp" autoplay muted loop playsinline disablepictureinpicture disableRemotePlayback controlsList="nodownload noplaybackrate nofullscreen" aria-hidden="true" tabindex="-1">
+    <source src="assets/video/hero.mp4" type="video/mp4">
   </video>
   <div class="hero__overlay"></div>
 
@@ -288,8 +288,8 @@
   <section class="deck" id="presentation" aria-labelledby="deck-title">
     <div class="deck__card">
       <!-- то же видео, что на первом экране, но другой кусок, другой кадр и медленнее — см. main.js -->
-      <video class="deck__video" data-deck-video poster="assets/img/deck-video-poster.webp" muted loop playsinline preload="none" disablepictureinpicture disableRemotePlayback aria-hidden="true" tabindex="-1">
-        <source data-src="assets/video/hero.mp4" type="video/mp4">
+      <video class="deck__video" data-deck-video poster="assets/img/hero-video2-poster.webp" muted loop playsinline preload="none" disablepictureinpicture disableRemotePlayback aria-hidden="true" tabindex="-1">
+        <source data-src="assets/video/hero-2.mp4" type="video/mp4">
       </video>
       <h2 class="deck__title" id="deck-title">Презентация ЖК<br>«Герои поколений»</h2>
       <div class="deck__foot">
@@ -428,6 +428,6 @@
 
 </main>
 
-<script src="js/main.js?v=212" defer></script>
+<script src="js/main.js?v=213" defer></script>
 </body>
 </html>

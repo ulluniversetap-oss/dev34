@@ -230,12 +230,11 @@ function loadGenplanData() {
 
 
 /* Презентация: видео грузится, только когда баннер рядом с экраном.
-   Ролик тот же, что на первом экране, поэтому «нарезаем» его иначе:
-   крутим только вторую половину (с 7 с) и медленнее. */
+   Свой ролик (вид сверху на ЖК), крутится целиком и чуть медленнее. */
 (function () {
   var v = document.querySelector('[data-deck-video]');
   if (!v) return;
-  var START = 7, RATE = 0.7;
+  var START = 0, RATE = 0.7; // ролик короткий (вид сверху, 5,8 с) — крутим целиком, чуть медленнее
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return; // остаётся постер
   function load() {
