@@ -194,11 +194,12 @@ img { display: block; max-width: 100%; }
 /* третья карточка: фото на всю карточку (ребёнок справа), затемнение, белый текст */
 .offer--photo {
   background:
-    linear-gradient(rgba(10, 12, 18, 0.62), rgba(10, 12, 18, 0.62)),
+    linear-gradient(rgba(10, 12, 18, var(--offer-dim, 0.62)), rgba(10, 12, 18, var(--offer-dim, 0.62))),
     var(--offer-img, url(../assets/img/offer-family.webp)) var(--offer-pos, 82% 40%) / cover no-repeat,
     #2a2d33;
   color: #fff;
 }
+.offer--photo:not(.offer--interior) { --offer-dim: 0.5; } /* «ЖК Комфорт +» — чуть светлее */
 .offer--interior { --offer-img: url(../assets/img/offer-lounge.webp); --offer-pos: 50% 58%; }
 .offer--photo .offer__text { color: rgba(255, 255, 255, 0.85); }
 .offer--photo .offer__btn { background: rgba(255, 255, 255, 0.18); color: #fff; }
