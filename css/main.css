@@ -739,8 +739,6 @@ img { display: block; max-width: 100%; }
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 .btn.contact-btn .btn__icon { color: #16141a; }
-/* обводка — только в шапке на первом экране; в закреплённом меню её нет */
-.header:not(.is-stuck) .btn.contact-btn { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); }
 
 /* ---------- Генплан ---------- */
 
