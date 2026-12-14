@@ -1436,12 +1436,12 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
 .btn { transition: color 0.3s ease; }
 .btn__icon { transition: background-color 0.3s ease, color 0.3s ease; }
 .deck__actions .btn--light { --btn-fill: var(--accent); }
-.deck__actions .btn:not(.btn--light), .qcard__buy .btn { --btn-fill: #fff; }
+.deck__actions .btn:not(.btn--light), .qcard__buy .btn, .btn.cta { --btn-fill: #fff; }
 @media (hover: hover) and (pointer: fine) {
   .deck__actions .btn--light:hover .btn__icon { background: #fff; color: var(--accent); }
-  .deck__actions .btn:not(.btn--light):hover, .qcard__buy .btn:hover { color: #16141a; }
+  .deck__actions .btn:not(.btn--light):hover, .qcard__buy .btn:hover, .btn.cta:hover { color: #16141a; }
   .deck__actions .btn:not(.btn--light):hover .btn__icon,
-  .qcard__buy .btn:hover .btn__icon { background: var(--accent); color: #fff; }
+  .qcard__buy .btn:hover .btn__icon, .btn.cta:hover .btn__icon { background: var(--accent); color: #fff; }
 }
 
 /* Полупрозрачная кнопка поверх фото (как «Выбрать квартиру» в шапке) */
