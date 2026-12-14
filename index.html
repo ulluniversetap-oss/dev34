@@ -6,6 +6,7 @@
   <title>ЖК "Герои поколений"</title>
   <meta name="description" content="ЖК &quot;Герои поколений&quot; - малоэтажный жилой комплекс в Дзержинском районе г. Волгограда">
   <link rel="icon" type="image/png" href="assets/brand/favicon-32.png">
+  <link rel="preconnect" href="https://kinescope.io">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/EuclidCircularA-Bold.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/EuclidCircularA-Regular.woff2" crossorigin>
   <link rel="stylesheet" href="css/main.css?v=266">
@@ -288,8 +289,9 @@
   <section class="deck" id="presentation" aria-labelledby="deck-title">
     <div class="deck__card">
       <!-- то же видео, что на первом экране, но другой кусок, другой кадр и медленнее — см. main.js -->
-      <video class="deck__video" data-deck-video poster="assets/img/hero-video2-poster.webp?v=2" muted loop playsinline preload="none" disablepictureinpicture disableRemotePlayback aria-hidden="true" tabindex="-1">
-        <source data-src="assets/video/hero-2.mp4?v=2" type="video/mp4">
+      <video class="deck__video" data-deck-video poster="assets/img/hero-dusk-1680.jpg" muted loop playsinline preload="none" disablepictureinpicture disableRemotePlayback aria-hidden="true" tabindex="-1">
+        <source data-src="https://kinescope.io/6RYCekjoPFqDL2AoYok7fA/720p" type="video/mp4" media="(max-width: 900px)">
+        <source data-src="https://kinescope.io/6RYCekjoPFqDL2AoYok7fA/1080p" type="video/mp4">
       </video>
       <h2 class="deck__title" id="deck-title">Презентация ЖК<br>«Герои поколений»</h2>
       <div class="deck__foot">
@@ -428,6 +430,6 @@
 
 </main>
 
-<script src="js/main.js?v=213" defer></script>
+<script src="js/main.js?v=214" defer></script>
 </body>
 </html>
