@@ -1468,7 +1468,3 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
 @media (prefers-reduced-motion: reduce) { .about__photos { transform: translateX(-50%); } }
 
 .about__photos[hidden] { display: none; }
-
-/* Плашки первого экрана без цветных иконок (проба) */
-.badge .badge-chip { display: none; }
-.badge { padding-left: 1.1rem; }
