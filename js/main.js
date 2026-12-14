@@ -165,10 +165,21 @@ function loadGenplanData() {
     card.hidden = true;
   }
 
+  // Один общий таймер скрытия: раньше таймер ухода с одной плашки
+  // срабатывал уже после наведения на другую и прятал её карточку.
+  var hideTimer = null;
+  function cancelHide() { clearTimeout(hideTimer); hideTimer = null; }
+  function hideSoon() {
+    cancelHide();
+    hideTimer = setTimeout(function () {
+      if (!card.matches(':hover') && !frame.querySelector('.gp-house:hover, .gp-poi:hover')) hide();
+    }, 220); // запас, чтобы успеть перевести курсор на карточку
+  }
+
   each(marks, function (k) {
     var id = k.getAttribute('data-id');
-    k.addEventListener('mouseenter', function () { if (!pinned) show(id, k); });
-    k.addEventListener('mouseleave', function () { setTimeout(function () { if (!card.matches(':hover')) hide(); }, 80); });
+    k.addEventListener('mouseenter', function () { cancelHide(); if (!pinned) show(id, k); });
+    k.addEventListener('mouseleave', hideSoon);
     k.addEventListener('focus', function () { if (!pinned) show(id, k); });
     k.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -176,7 +187,8 @@ function loadGenplanData() {
       pinned = id; show(id, k);
     });
   });
-  card.addEventListener('mouseleave', function () { hide(); });
+  card.addEventListener('mouseenter', cancelHide);
+  card.addEventListener('mouseleave', hideSoon);
   card.addEventListener('click', function (e) {
     if (e.target.closest('[data-close]')) { pinned = null; hide(); }
   });

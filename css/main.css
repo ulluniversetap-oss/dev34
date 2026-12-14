@@ -801,6 +801,9 @@ img { display: block; max-width: 100%; }
 .gp-house__count { padding: 0.42rem 0.7rem; border-radius: 999px; background: var(--gp-green); color: #fff; white-space: nowrap; }
 .gp-house__count:empty { display: none; }
 .gp-house:hover, .gp-house.is-hot { transform: translate(-50%, calc(-100% - 1.1rem)); }
+/* невидимая зона под плашкой: при подъёме на ховере курсор не «выпадает» снизу,
+   и плашка не дёргается вверх-вниз */
+.gp-house::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -0.6rem; border-radius: 999px; }
 .gp-house.is-hot .gp-house__count { background: var(--accent); }
 
 /* значки инфраструктуры */
