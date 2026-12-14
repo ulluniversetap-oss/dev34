@@ -1061,7 +1061,7 @@ img { display: block; max-width: 100%; }
 .qcard::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   /* сплошное затемнение всего фото + тень слева под текстом */
-  background: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22)), linear-gradient(90deg, rgba(62, 54, 48, 0.62) 0%, rgba(62, 54, 48, 0.5) 22%, rgba(62, 54, 48, 0.3) 36%, rgba(62, 54, 48, 0.12) 46%, rgba(62, 54, 48, 0) 56%);
+  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), linear-gradient(90deg, rgba(62, 54, 48, 0.62) 0%, rgba(62, 54, 48, 0.5) 22%, rgba(62, 54, 48, 0.3) 36%, rgba(62, 54, 48, 0.12) 46%, rgba(62, 54, 48, 0) 56%);
 }
 .qcard__inner {
   display: flex; flex-direction: column; align-items: flex-start;
@@ -1111,7 +1111,7 @@ img { display: block; max-width: 100%; }
   .queues__pin { left: 1.25rem; right: 1.25rem; }
   .queues__stack { --hold: 35vh; }
   .qcard { border-radius: 1.2rem; }
-  .qcard::before { background: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22)), linear-gradient(180deg, rgba(62, 54, 48, 0.8) 0%, rgba(62, 54, 48, 0.35) 45%, rgba(62, 54, 48, 0.85) 100%); }
+  .qcard::before { background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), linear-gradient(180deg, rgba(62, 54, 48, 0.8) 0%, rgba(62, 54, 48, 0.35) 45%, rgba(62, 54, 48, 0.85) 100%); }
   .qcard__inner { width: 100%; padding: 1.4rem 1.1rem 1.1rem; }
   /* на телефоне низ занят плашкой — кнопки справа сверху */
   .qcard__navs { top: 1.1rem; right: 1.1rem; bottom: auto; gap: 0.35rem; }
