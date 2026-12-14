@@ -1479,3 +1479,7 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
   .about-card:hover .about-card__go { background: var(--accent); color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { .about-card--photo::before, .about-card__art { transition: none; } }
+
+/* Второй блок: пока дом поднимается при прокрутке, поверх проявляется
+   тот же двор с горящей гирляндой и тёплым светом */
+.about__house--lit { opacity: clamp(0, calc((var(--p) - 0.35) / 0.55), 1); }
