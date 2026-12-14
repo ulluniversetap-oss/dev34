@@ -6,7 +6,6 @@
   <title>ЖК "Герои поколений"</title>
   <meta name="description" content="ЖК &quot;Герои поколений&quot; - малоэтажный жилой комплекс в Дзержинском районе г. Волгограда">
   <link rel="icon" type="image/png" href="assets/brand/favicon-32.png">
-  <link rel="preconnect" href="https://kinescope.io">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/EuclidCircularA-Bold.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/EuclidCircularA-Regular.woff2" crossorigin>
   <link rel="stylesheet" href="css/main.css?v=262">
@@ -15,9 +14,8 @@
 
 <section class="hero">
   <!-- Видео с главного экрана страницы 1 и 3 очереди (Kinescope): 720p на телефоне, 1080p на ПК -->
-  <video class="hero__bg" poster="assets/img/hero-dusk-1680.jpg" autoplay muted loop playsinline disablepictureinpicture disableRemotePlayback controlsList="nodownload noplaybackrate nofullscreen" aria-hidden="true" tabindex="-1">
-    <source src="https://kinescope.io/6RYCekjoPFqDL2AoYok7fA/720p" type="video/mp4" media="(max-width: 900px)">
-    <source src="https://kinescope.io/6RYCekjoPFqDL2AoYok7fA/1080p" type="video/mp4">
+  <video class="hero__bg" poster="assets/img/hero-video-poster.webp" autoplay muted loop playsinline disablepictureinpicture disableRemotePlayback controlsList="nodownload noplaybackrate nofullscreen" aria-hidden="true" tabindex="-1">
+    <source src="assets/video/hero.mp4" type="video/mp4">
   </video>
   <div class="hero__overlay"></div>
 
@@ -290,9 +288,8 @@
   <section class="deck" id="presentation" aria-labelledby="deck-title">
     <div class="deck__card">
       <!-- то же видео, что на первом экране, но другой кусок, другой кадр и медленнее — см. main.js -->
-      <video class="deck__video" data-deck-video poster="assets/img/hero-dusk-1680.jpg" muted loop playsinline preload="none" disablepictureinpicture disableRemotePlayback aria-hidden="true" tabindex="-1">
-        <source data-src="https://kinescope.io/6RYCekjoPFqDL2AoYok7fA/720p" type="video/mp4" media="(max-width: 900px)">
-        <source data-src="https://kinescope.io/6RYCekjoPFqDL2AoYok7fA/1080p" type="video/mp4">
+      <video class="deck__video" data-deck-video poster="assets/img/deck-video-poster.webp" muted loop playsinline preload="none" disablepictureinpicture disableRemotePlayback aria-hidden="true" tabindex="-1">
+        <source data-src="assets/video/hero.mp4" type="video/mp4">
       </video>
       <h2 class="deck__title" id="deck-title">Презентация ЖК<br>«Герои поколений»</h2>
       <div class="deck__foot">
