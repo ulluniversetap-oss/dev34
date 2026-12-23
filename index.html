@@ -9,8 +9,7 @@
   <link rel="preconnect" href="https://kinescope.io">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/EuclidCircularA-Bold.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/EuclidCircularA-Regular.woff2" crossorigin>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="css/main.css?v=279">
+  <link rel="stylesheet" href="css/main.css?v=281">
 </head>
 <body>
 
@@ -401,7 +400,7 @@
     </ul>
   </section>
 
-  <!-- Карта с инфраструктурой. Точки — OpenStreetMap, время — пешие маршруты OSRM от центра ЖК, 5 км/ч. -->
+  <!-- Карта с инфраструктурой. Карта — Яндекс. Координаты мест — OpenStreetMap, время — пешие маршруты OSRM от центра ЖК, 5 км/ч. -->
   <section class="place" id="location" aria-labelledby="place-title">
     <div class="feats__head">
       <h2 class="feats__title" id="place-title">Всё нужное <span class="feats__title-muted">рядом с&nbsp;домом</span></h2>
@@ -415,6 +414,10 @@
     </div>
     <div class="place__scene">
       <div class="place__map" id="place-map" role="region" aria-label="Карта окружения ЖК «Герои поколений»"></div>
+      <div class="place__zoom" hidden>
+        <button type="button" data-zoom="1" aria-label="Приблизить карту"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" data-zoom="-1" aria-label="Отдалить карту"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      </div>
       <div class="place__panel" id="place-list" role="tabpanel" aria-labelledby="place-tab-edu">
         <p class="place__hint">Пешком от&nbsp;дома</p>
         <ul class="place__list">
@@ -477,7 +480,6 @@
 
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-<script src="js/main.js?v=218" defer></script>
+<script src="js/main.js?v=219" defer></script>
 </body>
 </html>

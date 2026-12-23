@@ -374,11 +374,12 @@ function loadGenplanData() {
 })();
 
 /* Карта с инфраструктурой: вкладки фильтруют места, строка списка и точка на карте подсвечивают друг друга.
-   Если Leaflet не загрузился, остаётся список. */
+   Яндекс Карты (API 2.1) грузятся, когда блок рядом с экраном. Если не загрузились, остаётся список. */
 (function () {
   var root = document.getElementById('location');
   if (!root) return;
-  var HOME = [48.755392, 44.519524]; // центр ЖК по OpenStreetMap
+  var API = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=1a570e5e-b0ac-47dd-8e55-e83bebab3666';
+  var HOME = [48.755392, 44.519524]; // центр ЖК
   var ICONS = {
     edu: '<path d="M2 8.5 12 4l10 4.5-10 4.5L2 8.5Z"/><path d="M6 10.7V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.3"/>',
     shop: '<path d="M4 7h16l-1.3 12.2a2 2 0 0 1-2 1.8H7.3a2 2 0 0 1-2-1.8L4 7Z"/><path d="M8.5 7a3.5 3.5 0 0 1 7 0"/>',
@@ -389,60 +390,79 @@ function loadGenplanData() {
   var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
   var panel = document.getElementById('place-list');
   var mapEl = document.getElementById('place-map');
+  var zoomBox = root.querySelector('.place__zoom');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var narrow = window.matchMedia('(max-width: 900px)');
-  var cat = tabs[0].dataset.cat;
+  var cat = tabs[0].dataset.cat, active = null, map = null, tip = null;
   var places = [].map.call(root.querySelectorAll('.place__item'), function (btn) {
-    return { btn: btn, li: btn.parentNode, cat: btn.parentNode.dataset.cat, at: [+btn.dataset.lat, +btn.dataset.lng], marker: null };
+    return { btn: btn, li: btn.parentNode, cat: btn.parentNode.dataset.cat, at: [+btn.dataset.lat, +btn.dataset.lng], mark: null, pin: null };
   });
-  var map = null, tip = null;
 
   // сколько места слева занимает панель со списком
   function panelWidth() { return narrow.matches ? 0 : panel.offsetLeft + panel.offsetWidth; }
-
-  function tipHtml(p) {
-    var name = p.btn.querySelector('.place__name').textContent;
-    var time = p.btn.querySelector('.place__time').textContent;
-    var sub = p.btn.querySelector('.place__sub').textContent;
-    return (p.btn.dataset.photo ? '<img src="' + p.btn.dataset.photo + '" alt="">' : '') +
-      '<span class="place__tip-body"><b>' + name + '</b><span>' + sub + '</span><span>' + time + ' пешком</span></span>';
+  function toPx(at, zoom) { return map.options.get('projection').toGlobalPixels(at, zoom); }
+  function go(px, zoom, animate) {
+    return map.setCenter(map.options.get('projection').fromGlobalPixels(px, zoom), zoom, { duration: animate && !still ? 450 : 0 });
   }
+  // метка с нашей вёрсткой вместо стандартной иконки
+  function mark(at, html, options, onBuild) {
+    var Layout = ymaps.templateLayoutFactory.createClass(html, {
+      build: function () {
+        Layout.superclass.build.call(this);
+        if (onBuild) onBuild(this.getParentElement().querySelector('.place__pin'));
+      }
+    });
+    options.iconLayout = Layout;
+    return new ymaps.Placemark(at, {}, options);
+  }
+
   function showTip(p) {
-    if (tip) { map.closeTooltip(tip); tip = null; }
+    if (tip) { map.geoObjects.remove(tip); tip = null; }
     if (!p) return;
-    var pt = map.latLngToContainerPoint(p.at), size = map.getSize();
-    var half = narrow.matches ? 92 : 120, height = narrow.matches ? (p.btn.dataset.photo ? 180 : 95) : (p.btn.dataset.photo ? 240 : 110);
-    var dir = pt.y > height + 30 ? 'top' : 'bottom';
-    if (pt.x - half < panelWidth()) dir = 'right';
-    else if (pt.x + half > size.x) dir = 'left';
-    var off = { top: [0, -24], bottom: [0, 24], left: [-24, 0], right: [24, 0] }[dir];
-    tip = L.tooltip({ className: 'place__tip', direction: dir, offset: off, opacity: 1 }).setLatLng(p.at).setContent(tipHtml(p));
-    map.openTooltip(tip);
+    var size = map.container.getSize(), c = map.getGlobalPixelCenter(), g = toPx(p.at, map.getZoom());
+    var x = g[0] - c[0] + size[0] / 2, y = g[1] - c[1] + size[1] / 2;
+    var photo = p.btn.dataset.photo;
+    var half = narrow.matches ? 92 : 120, height = narrow.matches ? (photo ? 180 : 95) : (photo ? 240 : 110);
+    var dir = y > height + 30 ? 'top' : 'bottom';
+    if (x - half < panelWidth()) dir = 'right';
+    else if (x + half > size[0]) dir = 'left';
+    var text = function (part) { return p.btn.querySelector('.place__' + part).textContent; };
+    tip = mark(p.at, '<div class="place__tip place__tip--' + dir + '">' + (photo ? '<img src="' + photo + '" alt="">' : '') +
+      '<span class="place__tip-body"><b>' + text('name') + '</b><span>' + text('sub') + '</span><span>' + text('time') + ' пешком</span></span></div>',
+      { zIndex: 2000, interactivityModel: 'default#silent' });
+    map.geoObjects.add(tip);
   }
   function light(p) {
+    active = p;
     places.forEach(function (o) {
       o.btn.classList.toggle('is-active', o === p);
-      var el = o.marker && o.marker.getElement();
-      if (el) el.firstChild.classList.toggle('is-active', o === p);
-      if (o.marker) o.marker.setZIndexOffset(o === p ? 900 : 0);
+      if (o.pin) o.pin.classList.toggle('is-active', o === p);
+      if (o.mark) o.mark.options.set('zIndex', o === p ? 1500 : 700);
     });
     if (map) showTip(p);
   }
   function focus(p) {
     light(p);
     if (!map) return;
-    var zoom = 16, shift = narrow.matches ? [0, -60] : [-panelWidth() / 2, 0];
-    map.once('moveend', function () { if (p.btn.classList.contains('is-active')) showTip(p); });
-    map.setView(map.unproject(map.project(p.at, zoom).add(shift), zoom), zoom, { animate: !still });
+    var zoom = 16, px = toPx(p.at, zoom);
+    px = narrow.matches ? [px[0], px[1] - 60] : [px[0] - panelWidth() / 2, px[1]];
+    go(px, zoom, true).then(function () { if (active === p) showTip(p); });
   }
+  // самый крупный масштаб, при котором ЖК и все места раздела видны рядом с панелью
   function fit(animate) {
     if (!map) return;
+    var size = map.container.getSize();
+    var pad = narrow.matches ? { t: 40, r: 66, b: 40, l: 36 } : { t: 70, r: 190, b: 70, l: panelWidth() + 60 };
     var pts = [HOME].concat(places.filter(function (p) { return p.cat === cat; }).map(function (p) { return p.at; }));
-    map.fitBounds(L.latLngBounds(pts), {
-      paddingTopLeft: narrow.matches ? [36, 40] : [panelWidth() + 60, 70],
-      paddingBottomRight: narrow.matches ? [66, 40] : [190, 70],
-      maxZoom: 16, animate: animate && !still
-    });
+    for (var zoom = 16; zoom >= 11; zoom--) {
+      var px = pts.map(function (at) { return toPx(at, zoom); });
+      var xs = px.map(function (v) { return v[0]; }), ys = px.map(function (v) { return v[1]; });
+      var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+      if (zoom === 11 || (x1 - x0 <= size[0] - pad.l - pad.r && y1 - y0 <= size[1] - pad.t - pad.b)) {
+        go([(x0 + x1) / 2 + (pad.r - pad.l) / 2, (y0 + y1) / 2 + (pad.b - pad.t) / 2], zoom, animate);
+        return;
+      }
+    }
   }
   function show(next, animate) {
     cat = next;
@@ -454,45 +474,57 @@ function loadGenplanData() {
     light(null);
     places.forEach(function (p) {
       p.li.hidden = p.cat !== cat;
-      if (p.marker) { if (p.cat === cat) p.marker.addTo(map); else p.marker.remove(); }
+      if (p.mark) p.mark.options.set('visible', p.cat === cat);
     });
     panel.scrollTop = 0;
     fit(animate);
   }
 
-  if (window.L) {
-    map = L.map(mapEl, {
-      center: HOME, zoom: 15, zoomControl: false, scrollWheelZoom: false, fadeAnimation: false, attributionControl: false,
-      dragging: !L.Browser.mobile // на телефоне одним пальцем листается страница, карта — двумя
+  function initMap() {
+    map = new ymaps.Map(mapEl, { center: HOME, zoom: 15, controls: [] }, {
+      suppressMapOpenBlock: true,             // без плашки «Открыть в Яндекс Картах» и такси
+      yandexMapDisablePoiInteractivity: true, // без карточек чужих организаций по клику
+      suppressObsoleteBrowserNotifier: true
     });
-    L.control.zoom({ position: 'bottomright', zoomInTitle: 'Приблизить', zoomOutTitle: 'Отдалить' }).addTo(map);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19
-    }).addTo(map);
-    L.marker(HOME, {
-      interactive: false, keyboard: false, zIndexOffset: 500,
-      icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<span class="place__home">Герои поколений</span>' })
-    }).addTo(map);
+    map.behaviors.disable('scrollZoom');
+    if (window.matchMedia('(pointer: coarse)').matches) map.behaviors.disable('drag'); // одним пальцем листается страница, карта — двумя
+    map.geoObjects.add(mark(HOME, '<span class="place__home">Герои поколений</span>', { zIndex: 1000, interactivityModel: 'default#silent' }));
     places.forEach(function (p) {
-      p.marker = L.marker(p.at, {
-        alt: p.btn.querySelector('.place__name').textContent,
-        icon: L.divIcon({ className: '', iconSize: [38, 38], html: '<span class="place__pin"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[p.cat] + '</svg></span>' })
-      });
-      p.marker.on('mouseover', function () { light(p); });
-      p.marker.on('mouseout', function () { light(null); });
-      p.marker.on('click', function () { focus(p); });
+      p.mark = mark(p.at, '<span class="place__pin"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[p.cat] + '</svg></span>', {
+        visible: p.cat === cat, zIndex: 700, iconShape: { type: 'Circle', coordinates: [0, 0], radius: 20 }
+      }, function (el) { p.pin = el; el.classList.toggle('is-active', active === p); });
+      p.mark.events.add('mouseenter', function () { light(p); });
+      p.mark.events.add('mouseleave', function () { light(null); });
+      p.mark.events.add('click', function (e) { e.preventDefault(); focus(p); });
+      map.geoObjects.add(p.mark);
+    });
+    zoomBox.hidden = false;
+    zoomBox.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) map.setZoom(map.getZoom() + +b.dataset.zoom, { checkZoomRange: true, duration: still ? 0 : 200 });
     });
     if (window.ResizeObserver) {
       var first = true, timer;
       new ResizeObserver(function () {
         if (first) { first = false; return; }
         clearTimeout(timer);
-        timer = setTimeout(function () { map.invalidateSize({ animate: false }); fit(false); }, 200);
+        timer = setTimeout(function () { map.container.fitToViewport(); fit(false); }, 200);
       }).observe(mapEl);
     }
-  } else {
-    mapEl.hidden = true;
+    fit(false);
   }
+  function load() {
+    var s = document.createElement('script');
+    s.src = API; s.async = true;
+    s.onload = function () { ymaps.ready(initMap); };
+    document.head.appendChild(s);
+  }
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (en) {
+      if (en.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+    }, { rootMargin: '1000px 0px' });
+    io.observe(root);
+  } else load();
 
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { show(t.dataset.cat, true); });

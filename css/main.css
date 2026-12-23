@@ -1485,7 +1485,7 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
 .about__house--lit { opacity: clamp(0, calc((var(--p) - 0.35) / 0.55), 1); }
 
 /* ==========================================================
-   Карта с инфраструктурой (Leaflet + тайлы OSM)
+   Карта с инфраструктурой (Яндекс Карты, API 2.1)
    ========================================================== */
 .place { padding: clamp(3rem, 5.5vw, 5rem) 3.6rem 0; color: #16141a; }
 .place__scene {
@@ -1493,11 +1493,13 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
   height: clamp(32rem, 78vh, 42rem); border-radius: 1.6rem; background: #EEEFF3;
 }
 .place__map { position: absolute; inset: 0; z-index: 0; background: #EEEFF3; font: inherit; }
-.place__map .leaflet-tile { width: 256.6px !important; height: 256.6px !important; mix-blend-mode: normal !important; } /* без щелей между тайлами */
+/* промо Яндекса «Открыть в Картах / Создать карту»; логотип и условия остаются */
+.place__map [class*="map-copyrights-promo"] { display: none !important; }
 .place__panel {
   position: absolute; z-index: 1; left: 1.25rem; top: 1.25rem;
   width: 24rem; max-height: calc(100% - 2.5rem); overflow-y: auto;
   padding: 1.5rem 0.75rem 0.75rem; border-radius: 1.2rem; background: #fff;
+  box-shadow: 0 0.4rem 1.8rem rgba(22, 20, 26, 0.1); /* карта светлая — без тени панель сливается */
 }
 .place__hint { margin: 0 0 0.6rem; padding: 0 0.9rem; font-size: 0.85rem; color: rgba(22, 20, 26, 0.55); }
 .place__list { margin: 0; padding: 0; list-style: none; }
@@ -1516,6 +1518,7 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
 .place__item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .place__pin {
+  position: absolute; left: -1.2rem; top: -1.2rem;
   display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
   background: #16141a; color: #fff;
   transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
@@ -1529,27 +1532,32 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
   font-family: var(--font); font-size: 0.9rem; font-weight: 500; line-height: 1; white-space: nowrap;
 }
 .place__home::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #fff; }
-.place .leaflet-marker-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 50%; }
 
-.place .leaflet-tooltip.place__tip {
-  width: 14rem; padding: 0; overflow: hidden; border: 0; border-radius: 1.1rem; box-shadow: none;
-  background: #fff; color: #16141a; font-family: var(--font); white-space: normal;
+.place__tip {
+  position: absolute; left: 0; top: 0; width: 14rem; overflow: hidden; border-radius: 1.1rem;
+  background: #fff; color: #16141a; font-family: var(--font); white-space: normal; pointer-events: none;
+  box-shadow: 0 0.4rem 1.8rem rgba(22, 20, 26, 0.12);
 }
-.place .leaflet-tooltip.place__tip::before { display: none; }
+.place__tip--top { transform: translate(-50%, calc(-100% - 1.8rem)); }
+.place__tip--bottom { transform: translate(-50%, 1.8rem); }
+.place__tip--left { transform: translate(calc(-100% - 1.8rem), -50%); }
+.place__tip--right { transform: translate(1.8rem, -50%); }
 .place__tip img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .place__tip-body { display: block; padding: 0.8rem 1rem 0.9rem; }
 .place__tip-body b { display: block; font-size: 0.95rem; font-weight: 500; line-height: 1.25; }
 .place__tip-body span { display: block; margin-top: 0.25rem; font-size: 0.8rem; line-height: 1.35; color: rgba(22, 20, 26, 0.55); }
 
-.place .leaflet-control-zoom { margin: 0 1.25rem 1.25rem 0; border: 0; display: grid; gap: 0.4rem; }
-.place .leaflet-control-zoom a {
-  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50% !important;
-  background: #fff; color: #16141a; font: 400 1.35rem/1 var(--font);
-  transition: background-color 0.2s ease, color 0.2s ease;
+.place__zoom { position: absolute; z-index: 1; right: 1.25rem; bottom: 2.6rem; display: grid; gap: 0.4rem; } /* ниже — логотип и условия Яндекса */
+.place__zoom[hidden] { display: none; }
+.place__zoom button {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%;
+  background: #fff; color: #16141a; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease;
+  box-shadow: 0 0.2rem 0.9rem rgba(22, 20, 26, 0.12);
 }
-.place .leaflet-control-zoom a.leaflet-disabled { opacity: 0.5; }
+.place__zoom svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.place__zoom button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
-  .place .leaflet-control-zoom a:not(.leaflet-disabled):hover { background: var(--accent); color: #fff; }
+  .place__zoom button:hover { background: var(--accent); color: #fff; }
 }
 @media (max-width: 1100px) {
   .place__panel { width: 20rem; }
@@ -1558,18 +1566,19 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
   .place { padding: 2.8rem 0 0; scroll-margin-top: 2.4rem; }
   .place__home { transform: translate(-50%, -50%); padding: 0.6rem 0.8rem; font-size: 0.78rem; }
   .place__home::before { display: none; }
-  .place__pin { width: 2rem; height: 2rem; margin: 0.19rem; }
+  .place__pin { left: -1rem; top: -1rem; width: 2rem; height: 2rem; }
   .place__pin svg { width: 1.05rem; height: 1.05rem; }
   .place .feats__tabs { padding: 0 1.25rem; margin: 0 -1.25rem; width: auto; max-width: 100vw; }
   .place .feats__tab { padding: 0 1rem; }
   .place__scene { height: auto; margin: 0 1.25rem; overflow: visible; border-radius: 0; background: none; }
   .place__map { position: relative; inset: auto; height: 21rem; border-radius: 1.2rem; overflow: hidden; }
-  .place__panel { position: static; width: auto; max-height: none; padding: 1.2rem 0 0; }
+  .place__panel { position: static; width: auto; max-height: none; padding: 1.2rem 0 0; box-shadow: none; }
   .place__hint { padding: 0; }
   .place__item { padding: 0.75rem 0; border-radius: 0.8rem; transition: none; }
   .place__item.is-active { background: none; color: var(--accent); }
   .place__item.is-active .place__sub { color: rgba(22, 20, 26, 0.55); }
-  .place .leaflet-tooltip.place__tip { width: 11rem; }
+  .place__tip { width: 11rem; }
+  .place__zoom { right: 0.75rem; bottom: auto; top: 12.6rem; }
   .place__tip img { aspect-ratio: 2 / 1; }
   .place__tip-body { padding: 0.6rem 0.8rem 0.7rem; }
 }
