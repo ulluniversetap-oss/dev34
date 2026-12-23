@@ -543,3 +543,56 @@ function loadGenplanData() {
   root.querySelector('.place__list').addEventListener('mouseleave', function () { if (!narrow.matches) light(null); });
   show(cat, false);
 })();
+
+/* Форма записи на экскурсию: маска телефона, проверка полей, отправка. */
+(function () {
+  var LEAD_URL = ''; // адрес приёма заявок (CRM или почтовый обработчик): POST, поля name и phone. Пока не задан — заявки не уходят
+  var form = document.querySelector('[data-lead-form]');
+  if (!form) return;
+  var name = form.elements.name, phone = form.elements.phone;
+  var send = form.querySelector('[type="submit"]'), status = form.querySelector('.visit__status');
+  var CALL = 'Позвоните нам: <a href="tel:+78442297079">+7&nbsp;(844)&nbsp;229-70-79</a>';
+
+  // 10 цифр номера без кода страны
+  function digits(v) {
+    var d = v.replace(/\D/g, '');
+    if (/^\s*\+7/.test(v) || (d.length === 11 && /^[78]/.test(d)) || d === '8' || d === '7') d = d.slice(1);
+    else if (d.charAt(0) === '8') d = d.slice(1);
+    return d.slice(0, 10);
+  }
+  function format(d) {
+    if (!d) return '';
+    return '+7 (' + d.slice(0, 3) + (d.length > 3 ? ') ' + d.slice(3, 6) : '') + (d.length > 6 ? '-' + d.slice(6, 8) : '') + (d.length > 8 ? '-' + d.slice(8) : '');
+  }
+  function mark(input, bad) {
+    var err = document.getElementById(input.getAttribute('aria-describedby'));
+    if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    err.hidden = !bad;
+  }
+  function say(html) { status.innerHTML = html; status.hidden = false; }
+
+  phone.addEventListener('input', function () {
+    var atEnd = phone.selectionStart === phone.value.length;
+    if (atEnd) phone.value = format(digits(phone.value)); // правку в середине не трогаем, выровняем на выходе из поля
+    if (digits(phone.value).length === 10) mark(phone, false);
+  });
+  phone.addEventListener('blur', function () { phone.value = format(digits(phone.value)); });
+  name.addEventListener('input', function () { if (name.value.trim()) mark(name, false); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.hidden = true;
+    var badName = !name.value.trim(), badPhone = digits(phone.value).length !== 10;
+    mark(name, badName); mark(phone, badPhone);
+    if (badName || badPhone) { (badName ? name : phone).focus(); return; }
+    if (!LEAD_URL) { say('Онлайн-запись скоро заработает. ' + CALL); return; }
+    send.disabled = true;
+    fetch(LEAD_URL, { method: 'POST', body: new FormData(form) }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      form.reset();
+      say('Заявка отправлена. Мы свяжемся с&nbsp;вами.');
+    }).catch(function () {
+      say('Не удалось отправить заявку. ' + CALL);
+    }).then(function () { send.disabled = false; });
+  });
+})();
