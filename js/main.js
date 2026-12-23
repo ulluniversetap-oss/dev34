@@ -440,7 +440,7 @@ function loadGenplanData() {
     var pts = [HOME].concat(places.filter(function (p) { return p.cat === cat; }).map(function (p) { return p.at; }));
     map.fitBounds(L.latLngBounds(pts), {
       paddingTopLeft: narrow.matches ? [36, 40] : [panelWidth() + 60, 70],
-      paddingBottomRight: narrow.matches ? [66, 40] : [110, 70],
+      paddingBottomRight: narrow.matches ? [66, 40] : [190, 70],
       maxZoom: 16, animate: animate && !still
     });
   }
@@ -462,13 +462,12 @@ function loadGenplanData() {
 
   if (window.L) {
     map = L.map(mapEl, {
-      center: HOME, zoom: 15, zoomControl: false, scrollWheelZoom: false, fadeAnimation: false,
+      center: HOME, zoom: 15, zoomControl: false, scrollWheelZoom: false, fadeAnimation: false, attributionControl: false,
       dragging: !L.Browser.mobile // на телефоне одним пальцем листается страница, карта — двумя
     });
-    map.attributionControl.setPrefix(false);
     L.control.zoom({ position: 'bottomright', zoomInTitle: 'Приблизить', zoomOutTitle: 'Отдалить' }).addTo(map);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      maxZoom: 19
     }).addTo(map);
     L.marker(HOME, {
       interactive: false, keyboard: false, zIndexOffset: 500,

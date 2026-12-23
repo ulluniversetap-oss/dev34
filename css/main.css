@@ -1485,7 +1485,7 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
 .about__house--lit { opacity: clamp(0, calc((var(--p) - 0.35) / 0.55), 1); }
 
 /* ==========================================================
-   Карта с инфраструктурой (Leaflet + обесцвеченные тайлы OSM)
+   Карта с инфраструктурой (Leaflet + тайлы OSM)
    ========================================================== */
 .place { padding: clamp(3rem, 5.5vw, 5rem) 3.6rem 0; color: #16141a; }
 .place__scene {
@@ -1493,7 +1493,6 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
   height: clamp(32rem, 78vh, 42rem); border-radius: 1.6rem; background: #EEEFF3;
 }
 .place__map { position: absolute; inset: 0; z-index: 0; background: #EEEFF3; font: inherit; }
-.place__map .leaflet-tile-pane { filter: grayscale(1) contrast(0.82) brightness(1.1); }
 .place__map .leaflet-tile { width: 256.6px !important; height: 256.6px !important; mix-blend-mode: normal !important; } /* без щелей между тайлами */
 .place__panel {
   position: absolute; z-index: 1; left: 1.25rem; top: 1.25rem;
@@ -1549,8 +1548,6 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .place .leaflet-control-zoom a.leaflet-disabled { opacity: 0.5; }
-.place .leaflet-control-attribution { padding: 0.15rem 0.5rem; background: rgba(255, 255, 255, 0.7); font-family: var(--font); font-size: 0.62rem; color: rgba(22, 20, 26, 0.55); }
-.place .leaflet-control-attribution a { color: inherit; }
 @media (hover: hover) and (pointer: fine) {
   .place .leaflet-control-zoom a:not(.leaflet-disabled):hover { background: var(--accent); color: #fff; }
 }
