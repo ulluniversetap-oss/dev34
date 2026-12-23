@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://kinescope.io">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/EuclidCircularA-Bold.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/EuclidCircularA-Regular.woff2" crossorigin>
-  <link rel="stylesheet" href="css/main.css?v=275">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/main.css?v=278">
 </head>
 <body>
 
@@ -400,6 +401,49 @@
     </ul>
   </section>
 
+  <!-- Карта с инфраструктурой. Точки — OpenStreetMap, время — пешие маршруты OSRM от центра ЖК, 5 км/ч. -->
+  <section class="place" id="location" aria-labelledby="place-title">
+    <div class="feats__head">
+      <h2 class="feats__title" id="place-title">Всё нужное <span class="feats__title-muted">рядом с&nbsp;домом</span></h2>
+      <div class="feats__tabs" role="tablist" aria-label="Что показать на карте">
+        <button class="feats__tab" type="button" role="tab" id="place-tab-edu" data-cat="edu" aria-controls="place-list" aria-selected="true">Образование</button>
+        <button class="feats__tab" type="button" role="tab" id="place-tab-shop" data-cat="shop" aria-controls="place-list" aria-selected="false" tabindex="-1">Магазины</button>
+        <button class="feats__tab" type="button" role="tab" id="place-tab-health" data-cat="health" aria-controls="place-list" aria-selected="false" tabindex="-1">Здоровье</button>
+        <button class="feats__tab" type="button" role="tab" id="place-tab-sport" data-cat="sport" aria-controls="place-list" aria-selected="false" tabindex="-1">Спорт и отдых</button>
+        <button class="feats__tab" type="button" role="tab" id="place-tab-bus" data-cat="bus" aria-controls="place-list" aria-selected="false" tabindex="-1">Транспорт</button>
+      </div>
+    </div>
+    <div class="place__scene">
+      <div class="place__map" id="place-map" role="region" aria-label="Карта окружения ЖК «Герои поколений»"></div>
+      <div class="place__panel" id="place-list" role="tabpanel" aria-labelledby="place-tab-edu">
+        <p class="place__hint">Пешком от&nbsp;дома</p>
+        <ul class="place__list">
+          <li data-cat="edu"><button class="place__item" type="button" data-lat="48.756478" data-lng="44.506605" data-photo="assets/img/map/school-kids.webp"><span class="place__name">Школа № 33</span><span class="place__sub">1,3 км</span><span class="place__time">16 мин</span></button></li>
+          <li data-cat="edu"><button class="place__item" type="button" data-lat="48.753221" data-lng="44.506829" data-photo="assets/img/map/kindergarten-kids.webp"><span class="place__name">Центр развития ребёнка № 7</span><span class="place__sub">детский сад, 1,3 км</span><span class="place__time">16 мин</span></button></li>
+          <li data-cat="edu"><button class="place__item" type="button" data-lat="48.7521" data-lng="44.509681" data-photo="assets/img/map/school-kids.webp"><span class="place__name">Лицей № 9</span><span class="place__sub">ул. 8-й Воздушной Армии, 26А, 1,4 км</span><span class="place__time">17 мин</span></button></li>
+          <li data-cat="edu"><button class="place__item" type="button" data-lat="48.751301" data-lng="44.508137" data-photo="assets/img/map/kindergarten-kids.webp"><span class="place__name">Детский сад № 176</span><span class="place__sub">1,5 км</span><span class="place__time">18 мин</span></button></li>
+          <li data-cat="edu"><button class="place__item" type="button" data-lat="48.756012" data-lng="44.504929" data-photo="assets/img/map/kindergarten-kids.webp"><span class="place__name">Детский сад № 17</span><span class="place__sub">1,6 км</span><span class="place__time">20 мин</span></button></li>
+          <li hidden data-cat="shop"><button class="place__item" type="button" data-lat="48.755597" data-lng="44.510855" data-photo="assets/img/map/pokupochka.webp"><span class="place__name">Покупочка</span><span class="place__sub">супермаркет, 860 м</span><span class="place__time">10 мин</span></button></li>
+          <li hidden data-cat="shop"><button class="place__item" type="button" data-lat="48.758007" data-lng="44.509104" data-photo="assets/img/map/pyaterochka.webp"><span class="place__name">Пятёрочка</span><span class="place__sub">супермаркет, 1,2 км</span><span class="place__time">14 мин</span></button></li>
+          <li hidden data-cat="shop"><button class="place__item" type="button" data-lat="48.756766" data-lng="44.509999" data-photo="assets/img/map/magnit.webp"><span class="place__name">Магнит</span><span class="place__sub">ул. Космонавтов, 35, 1,3 км</span><span class="place__time">15 мин</span></button></li>
+          <li hidden data-cat="shop"><button class="place__item" type="button" data-lat="48.743994" data-lng="44.519401"><span class="place__name">ТРЦ «Мармелад»</span><span class="place__sub">ул. Землячки, 110Б, 1,6 км</span><span class="place__time">19 мин</span></button></li>
+          <li hidden data-cat="health"><button class="place__item" type="button" data-lat="48.758053" data-lng="44.519716"><span class="place__name">Микрохирургия глаза</span><span class="place__sub">МНТК им. Фёдорова, 1,2 км</span><span class="place__time">14 мин</span></button></li>
+          <li hidden data-cat="health"><button class="place__item" type="button" data-lat="48.754144" data-lng="44.504631" data-photo="assets/img/map/pharmacy-staff.webp"><span class="place__name">Аптека «Доктор Столетов»</span><span class="place__sub">1,5 км</span><span class="place__time">17 мин</span></button></li>
+          <li hidden data-cat="health"><button class="place__item" type="button" data-lat="48.760156" data-lng="44.516997" data-photo="assets/img/map/hospital-family.webp"><span class="place__name">Больничный комплекс</span><span class="place__sub">ул. Землячки, 1,8 км</span><span class="place__time">21 мин</span></button></li>
+          <li hidden data-cat="health"><button class="place__item" type="button" data-lat="48.76086" data-lng="44.513699"><span class="place__name">Диагностический центр</span><span class="place__sub">ул. Землячки, 74, 2 км</span><span class="place__time">24 мин</span></button></li>
+          <li hidden data-cat="sport"><button class="place__item" type="button" data-lat="48.753048" data-lng="44.503966"><span class="place__name">Семейный парк</span><span class="place__sub">1,5 км</span><span class="place__time">18 мин</span></button></li>
+          <li hidden data-cat="sport"><button class="place__item" type="button" data-lat="48.751974" data-lng="44.505916"><span class="place__name">МетроFitness</span><span class="place__sub">фитнес-клуб, 1,6 км</span><span class="place__time">19 мин</span></button></li>
+          <li hidden data-cat="sport"><button class="place__item" type="button" data-lat="48.74842" data-lng="44.509273"><span class="place__name">Спартак</span><span class="place__sub">спортивный комплекс, 1,7 км</span><span class="place__time">20 мин</span></button></li>
+          <li hidden data-cat="sport"><button class="place__item" type="button" data-lat="48.74739" data-lng="44.505976"><span class="place__name">Каток «Новое поколение»</span><span class="place__sub">ул. 8-й Воздушной Армии, 7, 1,9 км</span><span class="place__time">22 мин</span></button></li>
+          <li hidden data-cat="bus"><button class="place__item" type="button" data-lat="48.757211" data-lng="44.519415"><span class="place__name">Микрохирургия глаза</span><span class="place__sub">остановка, 730 м</span><span class="place__time">9 мин</span></button></li>
+          <li hidden data-cat="bus"><button class="place__item" type="button" data-lat="48.756275" data-lng="44.510475"><span class="place__name">Улица Космонавтов</span><span class="place__sub">остановка, 940 м</span><span class="place__time">11 мин</span></button></li>
+          <li hidden data-cat="bus"><button class="place__item" type="button" data-lat="48.760277" data-lng="44.519925"><span class="place__name">Больничный комплекс</span><span class="place__sub">остановка, 1,3 км</span><span class="place__time">15 мин</span></button></li>
+          <li hidden data-cat="bus"><button class="place__item" type="button" data-lat="48.753376" data-lng="44.529338"><span class="place__name">Улица Чайковского</span><span class="place__sub">остановка, 1,5 км</span><span class="place__time">18 мин</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section hidden class="videos" id="video" aria-labelledby="videos-title">
     <div class="videos__head">
       <h2 class="videos__title" id="videos-title">Видео <span class="videos__title-muted">о&nbsp;проекте</span></h2>
@@ -433,6 +477,7 @@
 
 </main>
 
-<script src="js/main.js?v=214" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<script src="js/main.js?v=216" defer></script>
 </body>
 </html>

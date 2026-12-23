@@ -372,3 +372,143 @@ function loadGenplanData() {
     });
   });
 })();
+
+/* Карта с инфраструктурой: вкладки фильтруют места, строка списка и точка на карте подсвечивают друг друга.
+   Если Leaflet не загрузился, остаётся список. */
+(function () {
+  var root = document.getElementById('location');
+  if (!root) return;
+  var HOME = [48.755392, 44.519524]; // центр ЖК по OpenStreetMap
+  var ICONS = {
+    edu: '<path d="M2 8.5 12 4l10 4.5-10 4.5L2 8.5Z"/><path d="M6 10.7V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.3"/>',
+    shop: '<path d="M4 7h16l-1.3 12.2a2 2 0 0 1-2 1.8H7.3a2 2 0 0 1-2-1.8L4 7Z"/><path d="M8.5 7a3.5 3.5 0 0 1 7 0"/>',
+    health: '<path d="M12 5v14M5 12h14"/>',
+    sport: '<path d="M7 7v10M17 7v10M7 12h10M4 9.5v5M20 9.5v5"/>',
+    bus: '<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M7 17v3M17 17v3M8 14h.01M16 14h.01"/>'
+  };
+  var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+  var panel = document.getElementById('place-list');
+  var mapEl = document.getElementById('place-map');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrow = window.matchMedia('(max-width: 900px)');
+  var cat = tabs[0].dataset.cat;
+  var places = [].map.call(root.querySelectorAll('.place__item'), function (btn) {
+    return { btn: btn, li: btn.parentNode, cat: btn.parentNode.dataset.cat, at: [+btn.dataset.lat, +btn.dataset.lng], marker: null };
+  });
+  var map = null, tip = null;
+
+  // сколько места слева занимает панель со списком
+  function panelWidth() { return narrow.matches ? 0 : panel.offsetLeft + panel.offsetWidth; }
+
+  function tipHtml(p) {
+    var name = p.btn.querySelector('.place__name').textContent;
+    var time = p.btn.querySelector('.place__time').textContent;
+    var sub = p.btn.querySelector('.place__sub').textContent;
+    return (p.btn.dataset.photo ? '<img src="' + p.btn.dataset.photo + '" alt="">' : '') +
+      '<span class="place__tip-body"><b>' + name + '</b><span>' + sub + '</span><span>' + time + ' пешком</span></span>';
+  }
+  function showTip(p) {
+    if (tip) { map.closeTooltip(tip); tip = null; }
+    if (!p) return;
+    var pt = map.latLngToContainerPoint(p.at), size = map.getSize();
+    var half = narrow.matches ? 92 : 120, height = narrow.matches ? (p.btn.dataset.photo ? 180 : 95) : (p.btn.dataset.photo ? 240 : 110);
+    var dir = pt.y > height + 30 ? 'top' : 'bottom';
+    if (pt.x - half < panelWidth()) dir = 'right';
+    else if (pt.x + half > size.x) dir = 'left';
+    var off = { top: [0, -24], bottom: [0, 24], left: [-24, 0], right: [24, 0] }[dir];
+    tip = L.tooltip({ className: 'place__tip', direction: dir, offset: off, opacity: 1 }).setLatLng(p.at).setContent(tipHtml(p));
+    map.openTooltip(tip);
+  }
+  function light(p) {
+    places.forEach(function (o) {
+      o.btn.classList.toggle('is-active', o === p);
+      var el = o.marker && o.marker.getElement();
+      if (el) el.firstChild.classList.toggle('is-active', o === p);
+      if (o.marker) o.marker.setZIndexOffset(o === p ? 900 : 0);
+    });
+    if (map) showTip(p);
+  }
+  function focus(p) {
+    light(p);
+    if (!map) return;
+    var zoom = 16, shift = narrow.matches ? [0, -60] : [-panelWidth() / 2, 0];
+    map.once('moveend', function () { if (p.btn.classList.contains('is-active')) showTip(p); });
+    map.setView(map.unproject(map.project(p.at, zoom).add(shift), zoom), zoom, { animate: !still });
+  }
+  function fit(animate) {
+    if (!map) return;
+    var pts = [HOME].concat(places.filter(function (p) { return p.cat === cat; }).map(function (p) { return p.at; }));
+    map.fitBounds(L.latLngBounds(pts), {
+      paddingTopLeft: narrow.matches ? [36, 40] : [panelWidth() + 60, 70],
+      paddingBottomRight: narrow.matches ? [66, 40] : [110, 70],
+      maxZoom: 16, animate: animate && !still
+    });
+  }
+  function show(next, animate) {
+    cat = next;
+    tabs.forEach(function (t) {
+      var on = t.dataset.cat === cat;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      if (on) panel.setAttribute('aria-labelledby', t.id);
+    });
+    light(null);
+    places.forEach(function (p) {
+      p.li.hidden = p.cat !== cat;
+      if (p.marker) { if (p.cat === cat) p.marker.addTo(map); else p.marker.remove(); }
+    });
+    panel.scrollTop = 0;
+    fit(animate);
+  }
+
+  if (window.L) {
+    map = L.map(mapEl, {
+      center: HOME, zoom: 15, zoomControl: false, scrollWheelZoom: false, fadeAnimation: false,
+      dragging: !L.Browser.mobile // на телефоне одним пальцем листается страница, карта — двумя
+    });
+    map.attributionControl.setPrefix(false);
+    L.control.zoom({ position: 'bottomright', zoomInTitle: 'Приблизить', zoomOutTitle: 'Отдалить' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    L.marker(HOME, {
+      interactive: false, keyboard: false, zIndexOffset: 500,
+      icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<span class="place__home">Герои поколений</span>' })
+    }).addTo(map);
+    places.forEach(function (p) {
+      p.marker = L.marker(p.at, {
+        alt: p.btn.querySelector('.place__name').textContent,
+        icon: L.divIcon({ className: '', iconSize: [38, 38], html: '<span class="place__pin"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[p.cat] + '</svg></span>' })
+      });
+      p.marker.on('mouseover', function () { light(p); });
+      p.marker.on('mouseout', function () { light(null); });
+      p.marker.on('click', function () { focus(p); });
+    });
+    if (window.ResizeObserver) {
+      var first = true, timer;
+      new ResizeObserver(function () {
+        if (first) { first = false; return; }
+        clearTimeout(timer);
+        timer = setTimeout(function () { map.invalidateSize({ animate: false }); fit(false); }, 200);
+      }).observe(mapEl);
+    }
+  } else {
+    mapEl.hidden = true;
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.dataset.cat, true); });
+    t.addEventListener('keydown', function (e) {
+      var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      var to = tabs[(i + step + tabs.length) % tabs.length];
+      to.focus(); show(to.dataset.cat, true);
+    });
+  });
+  places.forEach(function (p) {
+    p.btn.addEventListener('mouseenter', function () { if (!narrow.matches) light(p); });
+    p.btn.addEventListener('click', function () { focus(p); });
+  });
+  root.querySelector('.place__list').addEventListener('mouseleave', function () { if (!narrow.matches) light(null); });
+  show(cat, false);
+})();
