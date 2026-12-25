@@ -748,10 +748,10 @@ img { display: block; max-width: 100%; }
   --gp-green: #2E9E5B;
   max-width: none; /* во всю ширину, как первый экран */
   margin: 0 auto;
-  padding: clamp(3rem, 5.5vw, 5rem) 3.6rem 0;
+  padding: clamp(3rem, 5.5vw, 5rem) 0 0; /* карта — от края до края */
   color: #16141a;
 }
-.genplan__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: clamp(1.4rem, 2.2vw, 2rem); }
+.genplan__head { padding: 0 3.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: clamp(1.4rem, 2.2vw, 2rem); }
 .genplan__title {
   margin: 0;
   font-size: clamp(1.8rem, 2.8vw, 2.75rem);
@@ -761,7 +761,7 @@ img { display: block; max-width: 100%; }
 }
 .genplan__title-muted { color: rgba(22, 20, 26, 0.55); }
 
-.genplan__frame { position: relative; border-radius: 1.6rem; overflow: hidden; background: #1c1d20; }
+.genplan__frame { position: relative; overflow: hidden; background: #1c1d20; }
 .genplan__map { position: relative; }
 .genplan__img { width: 100%; height: auto; }
 
@@ -871,6 +871,16 @@ img { display: block; max-width: 100%; }
 .genplan__frame:fullscreen { display: flex; align-items: center; justify-content: center; border-radius: 0; }
 .genplan__frame:fullscreen .genplan__scroll { width: min(100vw, calc(100vh * 1680 / 944)); }
 
+/* На десктопе карта сразу во весь экран: заполняет кадр, лишнее уходит за край.
+   Слева срезаем меньше — там метка 2-й очереди. */
+@media (min-width: 901px) {
+  .genplan__frame:not(:fullscreen) { height: clamp(50vw, 100vh, 62vw); height: clamp(50vw, 100svh, 62vw); container-type: size; }
+  .genplan__frame:not(:fullscreen) .genplan__map { --w: max(100cqw, 100cqh * 1680 / 944); width: var(--w); margin-left: calc((100cqw - var(--w)) * 0.25); }
+  .gp-bar { left: 1.8rem; right: 1.8rem; }
+  .gp-bar--top { top: auto; bottom: 1.8rem; } /* вниз, чтобы не прятались под закреплённой шапкой */
+  .gp-bar--bottom { bottom: 1.8rem; }
+}
+
 .genplan__hint { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -878,12 +888,12 @@ img { display: block; max-width: 100%; }
   .gp-card { animation: none; }
 }
 @media (max-width: 900px) {
-  .genplan { padding: 2.8rem 1.25rem 0; }
-  .genplan__frame { border-radius: 1.2rem; }
+  .genplan { padding: 2.8rem 0 0; scroll-margin-top: 2.4rem; }
+  .genplan__head { padding: 0 1.25rem; }
   /* на телефоне карта шире экрана и листается вбок */
   .genplan__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   .genplan__scroll::-webkit-scrollbar { display: none; }
-  .genplan__map { width: 960px; }
+  .genplan__map { width: calc(85vh * 1680 / 944); width: calc(85svh * 1680 / 944); min-width: 100%; }
   .gp-bar { left: 0.6rem; right: 0.6rem; }
   .gp-bar--top { top: 0.6rem; }
   .gp-bar--bottom { bottom: 0.7rem; }
