@@ -1636,6 +1636,7 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
 @media (max-width: 900px) {
   .visit { padding: 2.8rem 1.25rem 0; scroll-margin-top: 2.4rem; }
   .visit__card { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 2.4rem; min-height: 34rem; border-radius: 1.4rem; padding: 1.6rem 1.25rem 1.25rem; }
+  .visit__bg { object-position: 14% 50%; } /* на телефоне — двор без людей: иначе они прячутся за полями */
   .visit__title { font-size: 1.65rem; }
   .visit__text { margin-top: 0.9rem; font-size: 0.95rem; }
   .visit__input, .visit__send { height: 3.3rem; }
