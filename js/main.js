@@ -280,6 +280,15 @@ function loadGenplanData() {
   var root = document.querySelector('.feats');
   if (!root) return;
   var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+  /* фото скрытых вкладок грузим заранее, когда блок подходит к экрану */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      root.querySelectorAll('[hidden] .feat__bg').forEach(function (im) { im.loading = 'eager'; });
+    }, { rootMargin: '300px 0px' });
+    io.observe(root);
+  }
   function select(t, focus) {
     tabs.forEach(function (x) {
       var on = x === t;
