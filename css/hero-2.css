@@ -1,0 +1,109 @@
+/* Пробный первый экран (hero-2.html): небо стоит, слово за домами, квартал поднимается при прокрутке.
+   --p: 0 → 1 — ход сцены, --mx/--my: −1…1 — положение мыши. Обе ставит js/hero-2.js */
+
+.mx-page { background: #fff; }
+.mx-head { position: absolute; inset: 0 0 auto; min-height: 0; overflow: visible; background: none; }
+.mx-head .hero__inner { min-height: 0; padding-bottom: 0; }
+
+.mx { --p: 0; --mx: 0; --my: 0; position: relative; height: 312vh; height: 312svh; background: #5aa9e6; }
+.mx__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #fff; }
+.mx__pin img { max-width: none; user-select: none; -webkit-user-drag: none; }
+/* 0 → 1 в последней трети: проявляется текст, небо расчищается от облаков */
+.mx__pin { --e: clamp(0, (var(--p) - 0.68) * 3.6, 1); }
+.mx__clear { position: absolute; inset: 0; background: linear-gradient(180deg, #2f86cc, #6db4e8 60%, #a9d6f5); opacity: calc(var(--e) * 0.86); }
+/* следующий блок наезжает на стоящую сцену */
+.mx-page main { position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; }
+.mx-page .about { border-radius: 2rem 2rem 0 0; }
+
+/* ---------- Небо и облака ---------- */
+.mx__sky {
+  position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; object-fit: cover;
+  transform: translate3d(calc(var(--mx) * -0.5%), calc(var(--my) * -0.4%), 0);
+}
+.mx__cloud { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; }
+.mx__cloud img { display: block; width: 100%; height: auto; }
+.mx__cloud--a { top: 34%; width: 34vw; opacity: 0.9; animation: mx-drift 95s linear -52s infinite; }
+.mx__cloud--b { top: 8%; width: 24vw; opacity: 0.95; animation: mx-drift 70s linear -57s infinite; }
+@keyframes mx-drift { from { transform: translate3d(-40vw, 0, 0); } to { transform: translate3d(105vw, 0, 0); } }
+
+/* ---------- Слово ---------- */
+.mx__title {
+  --w: min(100vw - 7.2rem, 63vh * 2.647);
+  --w: min(100vw - 7.2rem, 63svh * 2.647);
+  position: absolute; left: 50%; top: 5.6rem; width: var(--w); margin: 0 0 0 calc(var(--w) / -2);
+  font: inherit;
+}
+.mx__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* слово уходит вниз за невидимый край */
+.mx__clip { display: block; overflow: hidden; }
+.mx__word {
+  display: block; width: 100%; height: auto; overflow: visible; fill: var(--accent);
+  transform: translate3d(calc(var(--mx) * 0.35%), calc(var(--p) * 150%), 0); will-change: transform;
+}
+.mx__ch { animation: mx-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(0.12s + var(--i) * 0.08s); }
+@keyframes mx-rise { from { transform: translateY(105%); } }
+.mx__subs {
+  display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem;
+  font-size: clamp(0.95rem, 1.25vw, 1.25rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em;
+  opacity: calc(1 - var(--p) * 5);
+  animation: mx-fade 0.8s ease 0.8s backwards;
+}
+@keyframes mx-fade { from { opacity: 0; } }
+
+/* ---------- Дома и цветы ---------- */
+.mx__houses {
+  --w: max(102vw, 178vh); --w: max(102vw, 178svh);
+  position: absolute; left: 50%; bottom: -4.5vh; width: var(--w); margin-left: calc(var(--w) / -2);
+  transform: translate3d(calc(var(--mx) * 0.6%), calc((1 - var(--p)) * 60vh), 0); will-change: transform;
+}
+.mx__houses img { display: block; width: 100%; height: auto; animation: mx-up 1.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes mx-up { from { transform: translateY(26%); } }
+.mx__flowers {
+  position: absolute; left: -4vw; bottom: 0; width: 108vw;
+  transform: translate3d(calc(var(--mx) * 1.6%), calc(62% + (1 - var(--p)) * 130%), 0); will-change: transform;
+}
+.mx__flowers img { display: block; width: 100%; height: auto; }
+
+/* ---------- Что видно в конце ---------- */
+.mx__end {
+  position: absolute; left: 3.6rem; right: 3.6rem; top: 8.2rem;
+  display: flex; justify-content: space-between; pointer-events: none;
+}
+.mx__side { opacity: var(--e); transform: translate3d(0, calc((1 - var(--e)) * 2.4rem), 0); }
+.mx__big { margin: 0; font-size: clamp(1.7rem, 2.9vw, 3.2rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; }
+.mx__small { margin: 0.9rem 0 0; font-size: clamp(0.95rem, 1.15vw, 1.2rem); font-weight: 500; line-height: 1.35; }
+.mx__side--r { text-align: right; }
+
+.mx__cta { position: absolute; right: 3.6rem; bottom: 2.4rem; animation: mx-fade 0.8s ease 1s backwards; }
+.mx__down {
+  position: absolute; left: 50%; bottom: 2.4rem; width: 3.4rem; height: 3.4rem; margin-left: -1.7rem; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 50%; background: #fff; color: var(--accent); cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease; animation: mx-fade 0.8s ease 1.1s backwards;
+}
+.mx__down svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: mx-nod 1.8s ease-in-out infinite; }
+@keyframes mx-nod { 50% { transform: translateY(0.25rem); } }
+.mx__down:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .mx__down:hover { background: var(--accent); color: #fff; } }
+
+/* ---------- Телефон и планшет ---------- */
+@media (max-width: 900px) {
+  .mx { height: 288svh; }
+  .mx__title { --w: 100vw - 2rem; width: calc(var(--w)); margin-left: calc((var(--w)) / -2); top: 6.4rem; }
+  .mx__subs { margin-top: 0.7rem; font-size: 0.82rem; }
+  .mx__houses { --w: 130svh; bottom: 5svh; transform: translate3d(0, calc((1 - var(--p)) * 21svh), 0); }
+  .mx__flowers { left: -50vw; width: 200vw; transform: translate3d(0, calc(8% + (1 - var(--p)) * 130%), 0); }
+  .mx__cloud--a { width: 80vw; top: 37%; }
+  .mx__cloud--b { width: 60vw; top: 6%; }
+  .mx__end { left: 1.25rem; right: 1.25rem; top: 5.6rem; }
+  .mx__side--r { display: none; }
+  .mx__big { font-size: 1.9rem; }
+  .mx__cta { left: 1.25rem; right: 1.25rem; bottom: 1.25rem; display: flex; }
+  .mx__down { display: none; }
+  .mx-page .about { border-radius: 1.4rem 1.4rem 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx__cloud, .mx__ch, .mx__subs, .mx__houses img, .mx__cta, .mx__down, .mx__down svg { animation: none; }
+  .mx__cloud--a { transform: translate3d(58vw, 0, 0); }
+  .mx__cloud--b { transform: translate3d(8vw, 0, 0); }
+}
