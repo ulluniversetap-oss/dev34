@@ -477,8 +477,8 @@ img { display: block; max-width: 100%; }
   position: relative;
   overflow: clip; /* не hidden: иначе sticky внутри не работает */
   padding-top: clamp(3.2rem, 5.5vw, 5rem);
-  /* сверху тёплый светло-серый, к сцене с домом — холоднее и темнее, чтобы белая надпись читалась */
-  background: linear-gradient(180deg, #F2F1EF 0%, #E4E5E8 45%, #D3D6DB 100%);
+  /* сверху тёплый светло-серый, под двором — белый, как следующий блок */
+  background: linear-gradient(180deg, #F2F1EF 0%, #EDEFF2 45%, #fff 75%);
   color: #16141a;
 }
 .about__top {
@@ -1493,6 +1493,30 @@ main { padding-bottom: clamp(3rem, 5.5vw, 5rem); background: #fff; }
 /* Второй блок: пока дом поднимается при прокрутке, поверх проявляется
    тот же двор с горящей гирляндой и тёплым светом */
 .about__house--lit { opacity: clamp(0, calc((var(--p) - 0.35) / 0.55), 1); }
+
+/* Небо за домами: днём голубое, к концу прокрутки — закат (вместе с гирляндой).
+   Сверху растворяется в фоне блока, за карточками. */
+.about__top, .about__cards { position: relative; z-index: 1; } /* карточки поверх неба */
+.about__mark { opacity: clamp(0, calc((0.8 - var(--p)) / 0.25), 1); } /* гаснет раньше, чем её срежет крыша */
+.about__sky, .about__sky::after {
+  position: absolute; left: 0; right: 0;
+}
+.about__sky {
+  --sky-up: calc((100vh - var(--P)) / 2 + 26vh);
+  --roof: calc(var(--sky-up) + var(--P) - var(--H) * 0.6); /* крыша дальнего дома в конце */
+  z-index: -1;
+  top: calc(var(--sky-up) * -1);
+  bottom: min(0px, calc(var(--H) * 0.45 - var(--start) * (1 - var(--p)))); /* всегда заходит за дом */
+  /* насыщенное до низа надписи, к крышам светлее */
+  background: linear-gradient(180deg, #5b9fe0 0, #6fafe9 calc(var(--sky-up) + var(--word-top) + var(--word-h)), #cfe7f8 calc(var(--sky-up) + var(--word-top) + var(--word-h) + var(--H) * 0.42));
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26vh);
+  mask-image: linear-gradient(180deg, transparent 0, #000 26vh);
+}
+.about__sky::after {
+  content: ""; top: 0; bottom: 0;
+  background: linear-gradient(180deg, #7f8fc9 0, #a79acb calc(var(--roof) - 24vh), #dba6bb calc(var(--roof) - 11vh), #f8b999 var(--roof), #fbc99c 100%);
+  opacity: clamp(0, calc((var(--p) - 0.35) / 0.55), 1);
+}
 
 /* ==========================================================
    Карта с инфраструктурой (Яндекс Карты, API 2.1)
