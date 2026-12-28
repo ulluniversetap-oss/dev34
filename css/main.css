@@ -574,7 +574,7 @@ img { display: block; max-width: 100%; }
     var(--card-img) var(--card-pos, center) / cover no-repeat;
 }
 .about-card--yard { --card-img: url(../assets/img/about-yard-card.webp); --card-pos: 50% 60%; }
-.about-card--lift { --card-img: url(../assets/img/about-lift-card.webp); --card-pos: 45% 55%; }
+.about-card--lift { --card-img: url(../assets/img/about-lift-card.webp?v=2); --card-pos: 50% 50%; }
 .about-card--plain { background: #fff; color: #16141a; }
 .about-card--plain .about-card__go { background: #F5F4F7; }
 .about-card--plain .about-card__text { max-width: 54%; padding-right: 0; }
