@@ -573,7 +573,7 @@ img { display: block; max-width: 100%; }
     linear-gradient(rgba(10, 12, 18, 0.3), rgba(10, 12, 18, 0.3)),
     var(--card-img) var(--card-pos, center) / cover no-repeat;
 }
-.about-card--yard { --card-img: url(../assets/img/about-wide-yard.webp); }
+.about-card--yard { --card-img: url(../assets/img/about-yard-card.webp); --card-pos: 50% 60%; }
 .about-card--lift { --card-img: url(../assets/img/about-wide-lift.webp); --card-pos: 40% 50%; }
 .about-card--plain { background: #fff; color: #16141a; }
 .about-card--plain .about-card__go { background: #F5F4F7; }
